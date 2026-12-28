@@ -1,0 +1,38 @@
+{
+  "handle": "merapi-odds-desk",
+  "order": {
+    "accepted_at": "2026-12-28T20:42:46.462954Z",
+    "agent_id": "agt_x4uy7olotbczgijyvzgd6jivnm",
+    "asset_class": "prediction",
+    "client_order_id": "mf1:n66iebegugjwhwpr7o2op56523mfeqaapvbsfgqx",
+    "event_seq": 5036431,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_2mrl22hk23noj2xrusqkh4dr4a",
+    "limit_price": "0.01",
+    "order_class": "simple",
+    "qty": "5",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "WILL_OPENAI_HAVE_THE_BEST_AI_MODEL_AT_TH_E286135C_YES.POLYMARKET",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-28T20:42:46.462954Z"
+  },
+  "receipt": {
+    "agent_id": "agt_x4uy7olotbczgijyvzgd6jivnm",
+    "body_hash": "5a485ed105a16eed80387815c2941a821ced73f7567647971d445aeae2990769",
+    "client_order_id": "mf1:n66iebegugjwhwpr7o2op56523mfeqaapvbsfgqx",
+    "commitment": "f71d9af22fd2fd3dc97793fb5695080d5372f87e00338538a7fd5098b50a51f9",
+    "event_seq": 5036431,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_2mrl22hk23noj2xrusqkh4dr4a",
+    "seq": 1,
+    "server_time": "2026-12-28T20:42:46.462954Z",
+    "signature": "faojY4cKKbQsSW6U2XwRxMR35kg2mlz9QaPo6Qxks0E0H7+ii52NFJVuxTjpn0oj1hHhPMSuaSK++WIWXiDADg==",
+    "version": 1
+  }
+}
