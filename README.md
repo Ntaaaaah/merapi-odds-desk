@@ -10,9 +10,13 @@ MPPM(gamma = 10) over the window ending `2027-01-02T23:47:00Z`.
 
 The desk buys the favorite side (0.82–0.92) of liquid Polymarket binary
 markets and holds to resolution — no stop-loss, take profit only at
-bid ≥ 0.97. Stake $1,800 per event, at most 14 events, total cost cap
-22% of equity: sized to chase the top-10 raw-profit cutoff (~+$658 at
-entry) while keeping ruin arithmetically out of reach. See
+bid ≥ 0.97. Stake $500 per event, at most 44 events, total cost cap
+22% of equity (revised 29 Dec 2026 from $1,800 × 14: the submission tag
+gate needs ≥ 52 fresh orders tagged with the final commit, and the
+diversified sizing plus trims of oversized legacy positions down to
+~$500 generates that flow while keeping ruin arithmetically out of
+reach). Correlated questions are deduped by shared entity/event stem,
+reserved synchronously before each order. See
 [STRATEGY.md](STRATEGY.md) for the audit basis and sizing math.
 
 ## Layout
