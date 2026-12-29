@@ -174,8 +174,14 @@ function correlated(a, b) {
 function heldSideOf(symbol) {
   const side = String(state.held[symbol]?.side || '').toLowerCase();
   if (side === 'yes' || side === 'no') return side;
-  if (/_YES$/i.test(symbol)) return 'yes';
-  if (/_NO$/i.test(symbol)) return 'no';
+  // Legacy held entries carry only {question}, so the side must come from
+  // the symbol. predicted.gg symbols end in _YES.POLYMARKET /
+  // _NO.POLYMARKET (venue suffix after the side), not bare _YES/_NO, so
+  // accept the side token before an optional ".venue" suffix as well as
+  // at the very end. Anchoring to the end keeps a _YES/_NO token earlier
+  // in the symbol from being mistaken for the held side.
+  if (/_YES(?:\.[^.]+)?$/i.test(symbol)) return 'yes';
+  if (/_NO(?:\.[^.]+)?$/i.test(symbol)) return 'no';
   return null;
 }
 function heldBid(market, side) {
@@ -324,6 +330,9 @@ async function cycle() {
   // the favorite-candidate map: out-of-band or side-flipped positions
   // still get a correct-side bid, and a missing quote means no TP/TRIM.
   const heldBySymbol = heldQuotes(positions, marketsByQuestion);
+  // One diagnostic line per cycle: a shortfall here means TP/TRIM are
+  // skipping positions for lack of a quote (never sell blind).
+  log(`heldQuotes=${heldBySymbol.size}/${positions.length}`);
 
   // TP: held-side bid now >= 0.97 -> sell whole holding, recycle stake
   const tpSold = new Set();
